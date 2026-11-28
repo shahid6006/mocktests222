@@ -103,10 +103,10 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Algebraic Identities',
     'direct',
-    'Given that a real number satisfies x + (1/x) = 5, compute the exact value of x^4 + (1/x^4).',
-    ['527', '525', '531', '519'],
+    'Suppose a positive real quantity t obeys t - (1/t) = 4. Determine the exact numerical value of t^4 + (1/t^4).',
+    ['322', '324', '326', '318'],
     0,
-    'Squaring gives x^2 + 1/x^2 = 25 - 2 = 23. Squaring a second time yields x^4 + 1/x^4 = 23^2 - 2 = 529 - 2 = 527.',
+    'Squaring t - 1/t = 4 gives t^2 + 1/t^2 - 2 = 16, so t^2 + 1/t^2 = 18. Squaring once more yields t^4 + 1/t^4 + 2 = 324, hence t^4 + 1/t^4 = 322.',
   ],
   [
     'Mensuration (Recasting)',
@@ -119,10 +119,10 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Trigonometry',
     'direct',
-    'For an acute angle theta satisfying sec(theta) + tan(theta) = 3, determine the exact value of sin(theta).',
-    ['4/5', '3/5', '5/13', '12/13'],
+    'Given an acute angle alpha fulfilling sec(alpha) + tan(alpha) = 4, find the exact rational ratio equal to sin(alpha).',
+    ['15/17', '8/17', '15/8', '8/15'],
     0,
-    'Since sec^2(theta) - tan^2(theta) = 1, we get sec(theta) - tan(theta) = 1/3. Adding to sec + tan = 3 gives 2*sec(theta) = 10/3, so cos(theta) = 3/5 and sin(theta) = 4/5.',
+    'Since sec^2(alpha) - tan^2(alpha) = 1, sec(alpha) - tan(alpha) = 1/4. Summing with sec + tan = 4 gives 2*sec(alpha) = 17/4, so cos(alpha) = 8/17 and sin(alpha) = 15/17.',
   ],
   [
     'Number Series',
@@ -321,10 +321,10 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Ratio, Income & Savings',
     'direct',
-    'Monthly incomes of P and Q stand in the ratio 5 : 4 while their monthly expenditures follow the ratio 7 : 5. If each saves ₹6,000 every month, calculate P’s monthly income.',
-    ['₹20,000', '₹24,000', '₹16,000', '₹25,000'],
+    'Two artisans Ajay and Bilal earn monthly wages in the ratio 6 : 5 and spend in the ratio 11 : 9. If both save ₹3,000 monthly, what is Ajay’s monthly wage?',
+    ['₹36,000', '₹30,000', '₹33,000', '₹42,000'],
     0,
-    'With 5x - 7y = 6,000 and 4x - 5y = 6,000, equating yields x = 2y. Substituting gives 10y - 7y = 3y = 6,000 (y = 2,000, x = 4,000), so P’s income = 5 * 4,000 = ₹20,000.',
+    'Let wages be 6x, 5x and expenses be 11y, 9y. Since savings match (6x - 11y = 5x - 9y), we get x = 2y. Substituting gives 12y - 11y = 3,000 (y = 3,000, x = 6,000), so Ajay earns 6 * 6,000 = ₹36,000.',
   ],
   [
     'Average & Score Exclusion',
@@ -345,10 +345,10 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Compound vs Simple Interest (3 Years)',
     'direct',
-    'The difference between compound interest (compounded annually) and simple interest on a certain sum over 3 years at 10% per annum is ₹248. Determine the principal.',
-    ['₹8,000', '₹7,500', '₹8,500', '₹9,000'],
+    'Over a 3-year tenure at 20% annual interest, an investment earns ₹640 more when compounded yearly than under flat simple interest. Find the invested capital.',
+    ['₹5,000', '₹4,800', '₹5,500', '₹6,250'],
     0,
-    'For 3 years at r = 10%, CI - SI = P * r^2 * (300 + r) / 100^3 = P * (100 * 310) / 1,000,000 = 0.031*P. Setting 0.031*P = 248 gives P = ₹8,000.',
+    'For 3 years at r = 20%, the excess CI - SI equals P * (0.20)^2 * (3 + 0.20) = 0.128*P. Equating 0.128*P = 640 gives P = ₹5,000.',
   ],
   [
     'Average Speed with Halt',
@@ -361,10 +361,10 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Boats & Streams',
     'direct',
-    'A riverboat covers 30 km upstream and 44 km downstream in 10 hours. In another trip, it covers 40 km upstream and 55 km downstream in 13 hours. Find the boat’s speed in still water.',
-    ['8 km/h', '9 km/h', '7 km/h', '10 km/h'],
+    'A cargo ferry completes 24 km against the current and 36 km with the current in 6 hours; on another run, 36 km against and 24 km with the current takes 6.5 hours. Compute the river current speed.',
+    ['2.0 km/h', '2.5 km/h', '1.5 km/h', '3.0 km/h'],
     0,
-    'Solving 30/u + 44/d = 10 and 40/u + 55/d = 13 yields upstream speed u = 5 km/h and downstream speed d = 11 km/h. Still-water speed = (11 + 5)/2 = 8 km/h.',
+    'Solving 24/u + 36/d = 6 and 36/u + 24/d = 6.5 yields upstream speed u = 8 km/h and downstream speed d = 12 km/h. Stream current = (12 - 8)/2 = 2.0 km/h.',
   ],
   [
     'Three-Variable Algebra',
@@ -385,10 +385,10 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Heights & Distances',
     'direct',
-    'From the top of a 60-m coastal beacon, the angles of depression of two ships due East along the same line are 45° and 30°. Calculate the separation between the ships.',
-    ['60(√3 - 1) metres', '60(√3 + 1) metres', '30(√3 - 1) metres', '60√3 metres'],
+    'From a 90-metre cliffside radar post overlooking a valley road, two stationary jeeps appear at depression angles of 60° and 30° on the same side. How far apart are the two jeeps?',
+    ['60√3 metres', '45√3 metres', '30√3 metres', '90√3 metres'],
     0,
-    'Horizontal distances from the beacon base are 60/tan(45°) = 60 m and 60/tan(30°) = 60√3 m. The gap between the vessels is 60(√3 - 1) metres.',
+    'Ground distances from the cliff base are 90/tan(60°) = 30√3 m and 90/tan(30°) = 90√3 m. Their separation is 90√3 - 30√3 = 60√3 metres.',
   ],
   [
     'Number Series (Geometric Diff)',
@@ -415,12 +415,12 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
     'Comparing pairs gives bright = mo, sky = ri, and sun = lu. Eliminating these leaves clear = ze and morning = pa, yielding "pa ze".',
   ],
   [
-    'Direction Sense (Evening Shadow)',
+    'Direction Sense (Morning Shadow)',
     'direct',
-    'Shortly before sunset at 5:30 PM, Deepak and Rohan stand face-to-face on an open ground. If Rohan’s shadow falls straight to Deepak’s right hand, which direction is Deepak facing?',
-    ['North', 'South', 'East', 'West'],
+    'At 6:20 AM just after sunrise, Meera and Priya converse face-to-face on a level parade ground. If Meera’s shadow falls squarely behind Meera, which compass orientation does Priya face?',
+    ['Facing due West', 'Facing due East', 'Facing due North', 'Facing due South'],
     0,
-    'Near sunset in the West, shadows point due East. Since East lies to Deepak’s right, Deepak must be facing North.',
+    'At sunrise in the East, shadows stretch due West. Since Meera’s shadow lies behind her, Meera faces East, meaning Priya (facing Meera) is facing due West.',
   ],
   [
     'Blood Relations (Pointing)',
@@ -593,18 +593,18 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Combined Workforce Efficiency',
     'direct',
-    'If 12 men or 18 women can harvest a plot in 14 days, how many days will 8 men and 16 women working together require to harvest the same plot?',
-    ['9 days', '8 days', '10 days', '12 days'],
+    'Either 9 senior technicians or 12 apprentices can wire a substation in 24 days. Working together, how many days will 6 senior technicians and 8 apprentices require?',
+    ['18 days', '15 days', '20 days', '16 days'],
     0,
-    'Equivalence 12M = 18W gives 2M = 3W, so 8M = 12W. Combined workforce = 12W + 16W = 28W. Total work 18W * 14 = 252 W-days divided by 28W equals 9 days.',
+    'Equivalence 9T = 12A gives 3T = 4A, so 6T = 8A. Combined crew equals 8A + 8A = 16 apprentices. Total work = 12 * 24 = 288 apprentice-days, taking 288 / 16 = 18 days.',
   ],
   [
     'Exponential Compound Growth',
     'direct',
-    'A fixed deposit doubles itself in 6 years under annual compounding. In how many total years will the same deposit grow to 16 times its original principal?',
-    ['24 years', '18 years', '30 years', '48 years'],
+    'A sovereign bond fund quadruples in value every 7 years under annual compounding. How many total years are needed to multiply to 64 times the initial stake?',
+    ['21 years', '28 years', '14 years', '35 years'],
     0,
-    'Since 16 = 2^4, the deposit undergoes four consecutive doubling intervals of 6 years each: 4 * 6 = 24 years.',
+    'Because 64 = 4^3, the capital completes three quadrupling cycles of 7 years each: 3 * 7 = 21 years.',
   ],
   [
     'Train Overtaking Dynamics',
@@ -633,18 +633,18 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Percentage Change in Mensuration',
     'direct',
-    'If the base radius of a right circular cylinder increases by 20% while its vertical height drops by 25%, what is the net percentage change in its curved surface area?',
-    ['10% decrease', '5% decrease', '10% increase', 'No change'],
+    'When a solid circular cone’s base radius expands by 25% while its perpendicular altitude shrinks by 36%, what net change occurs in its volume?',
+    ['0% (No net change)', '4% net increase', '4% net decrease', '8% net decrease'],
     0,
-    'Curved surface area is proportional to r * h. Scaling factor = 1.20 * 0.75 = 0.90, representing a 10% decrease.',
+    'Cone volume scales as r^2 * h. Multiplying factors gives (1.25)^2 * 0.64 = 1.5625 * 0.64 = 1.00, leaving volume completely unchanged.',
   ],
   [
     'Trigonometric Linear Identity',
     'direct',
-    'If an acute angle x satisfies 3*sin(x) + 4*cos(x) = 5, determine the exact value of tan(x).',
-    ['3/4', '4/3', '3/5', '4/5'],
+    'Given an acute angle beta satisfying 5*sin(beta) + 12*cos(beta) = 13, compute the exact value of cot(beta).',
+    ['12/5', '5/12', '5/13', '12/13'],
     0,
-    'Dividing by 5 gives (3/5)*sin(x) + (4/5)*cos(x) = 1. Since (3/5)^2 + (4/5)^2 = 1, matching sin(x) = 3/5 and cos(x) = 4/5 yields tan(x) = 3/4.',
+    'Dividing by 13 yields (5/13)*sin(beta) + (12/13)*cos(beta) = 1. Matching Pythagorean triples fixes sin(beta) = 5/13 and cos(beta) = 12/13, so cot(beta) = 12/5.',
   ],
   [
     'Multiplicative Sequence',
@@ -673,10 +673,10 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Compass Angular Rotation',
     'direct',
-    'A field surveyor facing North-West rotates 90° clockwise, then 135° anticlockwise, then 180° clockwise, and finally 45° anticlockwise. What direction is she facing now?',
-    ['North-East', 'South-East', 'South-West', 'Due North'],
+    'A cartographer oriented toward South-East pivots 135° clockwise, next 90° anticlockwise, and finally 45° clockwise. Which compass bearing does she face afterward?',
+    ['South-West quadrant', 'North-West quadrant', 'Due South', 'Due West'],
     0,
-    'Net angular shift = +90° - 135° + 180° - 45° = +90° clockwise. Rotating 90° clockwise from North-West lands on North-East.',
+    'Total turn = +135° - 90° + 45° = +90° clockwise from South-East, landing squarely on South-West.',
   ],
   [
     'Syllogisms (Logic Chains)',
@@ -745,7 +745,7 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Probability & Counting Laws',
     'incorrect',
-    'Which one of the following rules of probability and combinatorics is INCORRECT?',
+    'Audit the four combinatorics and probability axioms below and pinpoint the lone FALSE claim:',
     [
       'An impossible event has probability 0 while a certain event has probability 1',
       'Arranging n distinct items around a circular table has (n - 1)! ways',
@@ -825,10 +825,10 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Profit & Successive Discounts',
     'direct',
-    'A jacket carries a marked price of ₹4,000. Which single discount percentage is equivalent to successive discounts of 20%, 10%, and 5%?',
-    ['31.6% discount', '35.0% discount', '32.4% discount', '29.8% discount'],
+    'A winter parka receives three chained markdowns of 25%, 20%, and 10%. What single percentage rebate matches this combined price cut?',
+    ['46% total discount', '55% total discount', '48% total discount', '44% total discount'],
     0,
-    'Net price factor = 0.80 * 0.90 * 0.95 = 0.684. Equivalent single discount = (1 - 0.684) * 100 = 31.6%.',
+    'Remaining price multiplier = 0.75 * 0.80 * 0.90 = 0.54, giving a cumulative markdown of 1 − 0.54 = 46%.',
   ],
   [
     'Alligation (Tea Blends)',
@@ -841,10 +841,10 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Average Speed (Harmonic Mean)',
     'direct',
-    'A patrol jeep travels uphill from Base A to Outpost B at 30 km/h and returns along the identical route at 60 km/h. Compute its average speed for the round trip.',
-    ['40 km/h', '45 km/h', '42 km/h', '36 km/h'],
+    'A supply convoy climbs toward a pass at 40 km/h and returns downhill along the identical stretch at 60 km/h. What mean speed characterizes the entire round trip?',
+    ['48 km/h', '50 km/h', '45 km/h', '52 km/h'],
     0,
-    'Over equal distances, average speed is the harmonic mean 2*v1*v2 / (v1 + v2) = (2 * 30 * 60) / (30 + 60) = 3,600 / 90 = 40 km/h.',
+    'Across matching leg distances, harmonic mean speed = 2 * 40 * 60 / (40 + 60) = 4,800 / 100 = 48 km/h.',
   ],
   [
     'Time, Work & Wages',
@@ -857,10 +857,10 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Simple Interest Rate Doubling',
     'direct',
-    'At what annual simple interest rate will a principal triple itself in exactly 16 years?',
-    ['12.5% per annum', '10.0% per annum', '15.0% per annum', '12.0% per annum'],
+    'A treasury bond quadruples its initial face value over 25 years under simple interest. Calculate the yearly percentage rate.',
+    ['12.0% annual rate', '15.0% annual rate', '10.0% annual rate', '16.0% annual rate'],
     0,
-    'Tripling yields simple interest SI = 2P. From 2P = (P * R * 16) / 100, we obtain R = 200 / 16 = 12.5% per annum.',
+    'Quadrupling generates SI = 3P. Setting 3P = (P * R * 25)/100 gives R = 300/25 = 12.0% per annum.',
   ],
   [
     'Relative Motion (Drone Flight)',
@@ -873,18 +873,18 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Algebra (Linear System)',
     'direct',
-    'If 5*p + 3*q = 41 and 3*p + 5*q = 39, calculate the value of (p^2 - q^2).',
-    ['10', '8', '12', '15'],
+    'Given simultaneous linear equations 9u + 5v = 83 and 5u + 9v = 71, compute (u^2 - v^2).',
+    ['33', '35', '29', '39'],
     0,
-    'Adding the equations yields 8(p + q) = 80 -> p + q = 10. Subtracting yields 2(p - q) = 2 -> p - q = 1. Thus p^2 - q^2 = (p + q)(p - q) = 10 * 1 = 10.',
+    'Adding yields 14(u + v) = 154 -> u + v = 11; subtracting yields 4(u - v) = 12 -> u - v = 3. Hence u^2 - v^2 = 11 * 3 = 33.',
   ],
   [
     'Mensuration (Inscribed Circle)',
     'direct',
-    'Find the radius of the largest circle that can be inscribed inside a right triangle having legs 9 cm and 12 cm.',
-    ['3 cm', '2.5 cm', '3.5 cm', '4 cm'],
+    'What is the radius of the incircle tangent to all three sides of a right-angled triangle with perpendicular legs 5 cm and 12 cm?',
+    ['2.0 cm', '2.5 cm', '1.5 cm', '3.0 cm'],
     0,
-    'The hypotenuse is sqrt(9^2 + 12^2) = 15 cm. Inradius of a right triangle equals (a + b - c)/2 = (9 + 12 - 15)/2 = 6/2 = 3 cm.',
+    'Hypotenuse = sqrt(5^2 + 12^2) = 13 cm. Inradius = (a + b - c)/2 = (5 + 12 - 13)/2 = 2.0 cm.',
   ],
   [
     'Mensuration (Cone from Sector)',
@@ -897,10 +897,10 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Trigonometric Ratios',
     'direct',
-    'If sin(A) - cos(A) = 1/5 for an acute angle A, compute the value of sin(A) + cos(A).',
-    ['7/5', '6/5', '8/5', '√2'],
+    'Suppose acute angle B satisfies sin(B) + cos(B) = 7/5. Calculate the product sin(B)*cos(B).',
+    ['12/25', '24/25', '7/25', '13/25'],
     0,
-    'Squaring sin(A) - cos(A) = 1/5 gives 1 - 2*sin(A)*cos(A) = 1/25, so 2*sin(A)*cos(A) = 24/25. Then (sin A + cos A)^2 = 1 + 24/25 = 49/25, yielding 7/5.',
+    'Squaring both sides yields 1 + 2*sin(B)*cos(B) = 49/25, so 2*sin(B)*cos(B) = 24/25 and sin(B)*cos(B) = 12/25.',
   ],
   [
     'Prime-Offset Number Series',
@@ -929,15 +929,15 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Blood Relations (Family Tree)',
     'direct',
-    'In a three-generation family of six members (P, Q, R, S, T, U) with two married couples, Q is the grandmother of U and mother of P. R is the wife of P and mother of T, while S is the paternal grandfather of T. How is S related to R?',
+    'Among six relatives (Harish, Lata, Varun, Neha, Karan, Dev) across three generations with two couples, Lata is Dev’s grandmother and Harish’s mother. Neha is Harish’s wife and Karan’s mother, while Varun is Karan’s paternal grandfather. What relation connects Varun to Neha?',
     ['Father-in-law', 'Uncle', 'Grandfather', 'Brother-in-law'],
     0,
-    'S and Q form the senior couple as parents of P. Since R is married to P, S is the father of R’s husband, i.e., R’s father-in-law.',
+    'Varun and Lata are the senior married pair parenting Harish. Because Neha is married to Harish, Varun is Neha’s father-in-law.',
   ],
   [
     'Syllogisms (Only-A-Few Logic)',
     'statement',
-    'Examine the premises below and identify which conclusions follow logically:',
+    'Inspect the categorical logic statements below and determine which deduction holds validly:',
     [
       'Only Conclusion I follows',
       'Only Conclusion II follows',
@@ -1145,10 +1145,10 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Trigonometric Complementary Pairs',
     'direct',
-    'Evaluate the exact trigonometric sum: sin²(15°) + sin²(35°) + sin²(55°) + sin²(75°) + cos²(45°).',
-    ['2.5', '2.0', '3.0', '1.5'],
+    'Simplify the five-factor trigonometric product: tan(12°) * tan(38°) * tan(45°) * tan(52°) * tan(78°).',
+    ['1', '√3', '1/√3', '2'],
     0,
-    'Using sin(90° - x) = cos(x), pairs sin²(15°)+cos²(15°) = 1 and sin²(35°)+cos²(35°) = 1. Adding cos²(45°) = 1/2 yields 1 + 1 + 0.5 = 2.5.',
+    'Using tan(90° − x) = cot(x), complementary pairs tan(12°)*tan(78°) = 1 and tan(38°)*tan(52°) = 1 cancel out alongside tan(45°) = 1, leaving 1.',
   ],
   [
     'Weighted Profit Margin',
@@ -1191,12 +1191,12 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
     'Net horizontal displacement = 18 - 10 = 8 km East; net vertical displacement = 13 - 7 = 6 km North. Distance = sqrt(8^2 + 6^2) = 10 km North-East.',
   ],
   [
-    'Coded Family Expression',
+    'Coded Inequalities',
     'direct',
-    'If A + B means A is mother of B, A - B means A is brother of B, A × B means A is father of B, and A / B means A is sister of B, which expression proves P is the maternal uncle of R?',
-    ['P - Q + R', 'P + Q - R', 'P × Q / R', 'P / Q + R'],
+    'In a symbolic comparison code, "P # Q" means P > Q, "P $ Q" means P <= Q, and "P @ Q" means P = Q. Assuming the premises A # B, B @ C, and D $ C hold simultaneously, which relation MUST be valid?',
+    ['A # D (A > D)', 'D # A (D > A)', 'B $ D (B <= D)', 'A @ D (A = D)'],
     0,
-    'P - Q makes P the brother of Q, and Q + R makes Q the mother of R, establishing P as the mother’s brother (maternal uncle) of R.',
+    'Translating the premises yields A > B = C >= D. Consequently A is strictly greater than D, guaranteeing A # D.',
   ],
   [
     'Syllogisms (Single Valid Link)',
@@ -1257,7 +1257,7 @@ export const HARD_NUM_REASON_1: CompactQuestion[] = [
   [
     'Proportion & Variation Laws',
     'incorrect',
-    'Which one of the following statements concerning work-rate ratios and variation is INCORRECT?',
+    'Pinpoint the lone flawed mathematical claim regarding direct and inverse variation:',
     [
       'If A works thrice as fast as B, their completion times for identical work stand in ratio 1 : 3',
       'The compounded ratio of a : b and c : d is ac : bd',

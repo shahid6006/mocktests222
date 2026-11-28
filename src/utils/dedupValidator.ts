@@ -2,6 +2,8 @@ import { Question, SECTION_META, SectionId } from '../types/exam';
 
 export interface DedupReport {
   totalQuestions: number;
+  mockQuestionsCount: number;
+  supplementaryCount: number;
   valid: boolean;
   stemDuplicates: Array<{ idA: string; idB: string; stem: string }>;
   optionSetDuplicates: Array<{ idA: string; idB: string; key: string }>;
@@ -109,6 +111,8 @@ export function validateBankFast(questions: Question[]): {
   const idSet = new Set<string>();
 
   const testSectionCounts = new Map<string, Record<SectionId, number>>();
+  let mockQuestionsCount = 0;
+  let supplementaryCount = 0;
 
   for (const q of questions) {
     if (idSet.has(q.id)) {
@@ -132,6 +136,12 @@ export function validateBankFast(questions: Question[]): {
       optMap.set(optHash, q.id);
     }
 
+    if (q.isSupplementary) {
+      supplementaryCount++;
+      continue;
+    }
+
+    mockQuestionsCount++;
     const testKey = `${q.difficulty}-${q.testIndex}`;
     let counts = testSectionCounts.get(testKey);
     if (!counts) {
@@ -141,8 +151,11 @@ export function validateBankFast(questions: Question[]): {
     counts[q.section]++;
   }
 
-  if (questions.length !== 3000) {
-    errors.push(`Expected 3000 questions, got ${questions.length}`);
+  if (mockQuestionsCount !== 3000) {
+    errors.push(`Expected 3000 official mock questions, got ${mockQuestionsCount}`);
+  }
+  if (questions.length !== 3750) {
+    errors.push(`Expected 3750 total bank questions, got ${questions.length}`);
   }
 
   for (const level of ['easy', 'medium', 'hard'] as const) {
@@ -171,7 +184,7 @@ export function validateBankFast(questions: Question[]): {
 
 /**
  * Full Semantic & Trigram/Jaccard Deduplication Validator (checks pairwise similarity < 0.45).
- * Uses an inverted token index so checking all 3,000 x 3,000 pairs completes in milliseconds.
+ * Uses an inverted token index so checking all 3,750 x 3,750 pairs completes in milliseconds.
  */
 export function validateBankFull(questions: Question[]): DedupReport {
   const stemDuplicates: Array<{ idA: string; idB: string; stem: string }> = [];
@@ -257,7 +270,7 @@ export function validateBankFull(questions: Question[]): DedupReport {
 
     for (const [j, shared] of candidateCounts.entries()) {
       if (shared < 2) continue;
-      const pairKey = i * 4096 + j;
+      const pairKey = i * 8192 + j;
       if (checkedPairs.has(pairKey)) continue;
       checkedPairs.add(pairKey);
 
@@ -279,14 +292,20 @@ export function validateBankFull(questions: Question[]): DedupReport {
     }
   }
 
+  const mockQuestionsCount = questions.filter((q) => !q.isSupplementary).length;
+  const supplementaryCount = questions.length - mockQuestionsCount;
+
   return {
     totalQuestions: questions.length,
+    mockQuestionsCount,
+    supplementaryCount,
     valid:
       stemDuplicates.length === 0 &&
       optionSetDuplicates.length === 0 &&
       highSimilarityPairs.length === 0 &&
       blueprintErrors.length === 0 &&
-      questions.length === 3000,
+      mockQuestionsCount === 3000 &&
+      questions.length === 3750,
     stemDuplicates,
     optionSetDuplicates,
     highSimilarityPairs,

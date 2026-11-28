@@ -30,6 +30,7 @@ export interface Question {
   options: [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
   explanation: string;
+  isSupplementary?: boolean;
 }
 
 /**
@@ -144,42 +145,42 @@ export const SECTION_META: Record<
   SectionId,
   { label: string; shortLabel: string; count: number; order: number }
 > = {
-  gk_ca: {
-    label: 'General Knowledge & Current Affairs',
-    shortLabel: 'GK & Current Affairs',
+  english: {
+    label: 'General English',
+    shortLabel: 'General English',
     count: 25,
     order: 1,
+  },
+  gk_ca: {
+    label: 'General Knowledge & Current Affairs (India)',
+    shortLabel: 'GK & Current Affairs',
+    count: 25,
+    order: 2,
   },
   jk_ut: {
     label: 'GK with Special Reference to J&K UT',
     shortLabel: 'J&K UT Special',
-    count: 25,
-    order: 2,
+    count: 10,
+    order: 3,
   },
   num_reason: {
     label: 'Numerical & Reasoning Ability',
     shortLabel: 'Numerical & Reasoning',
     count: 25,
-    order: 3,
-  },
-  english: {
-    label: 'General English',
-    shortLabel: 'General English',
-    count: 15,
     order: 4,
   },
   computer: {
     label: 'Basic Concepts of Computers',
     shortLabel: 'Computer Concepts',
-    count: 10,
+    count: 15,
     order: 5,
   },
 };
 
 export const SECTION_ORDER: SectionId[] = [
+  'english',
   'gk_ca',
   'jk_ut',
   'num_reason',
-  'english',
   'computer',
 ];
