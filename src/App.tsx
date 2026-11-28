@@ -1,15 +1,18 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AttemptHistory } from './components/AttemptHistory';
 import { AttemptReport } from './components/AttemptReport';
 import { CustomDrillBuilder } from './components/CustomDrillBuilder';
 import { ExamArena } from './components/ExamArena';
+import { OfflineStatusBanner } from './components/OfflineStatusBanner';
 import { PortalDashboard } from './components/PortalDashboard';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { RevisionVault } from './components/RevisionVault';
 import {
   buildCustomDrillQuestionIds,
   getQuestionsByIds,
   getQuestionsForMockTest,
 } from './data';
+import { useOfflinePWA } from './hooks/usePWAInstall';
 import {
   CandidateProfile,
   CompletedAttempt,
@@ -25,6 +28,7 @@ import {
   DEFAULT_STATE,
   loadAppState,
   recordAttemptIntoVault,
+  recoverAppStateFromIndexedDB,
   saveAppState,
   toggleBookmarkInVault,
 } from './utils/storage';
@@ -38,6 +42,42 @@ type ActiveScreen =
 export default function App() {
   const [appState, setAppState] = useState<PersistedAppState>(() => loadAppState());
   const [screen, setScreen] = useState<ActiveScreen>({ type: 'tab', tab: 'dashboard' });
+  const skipRecoveryRef = useRef(false);
+
+  const {
+    offlineReady,
+    setOfflineReady,
+    needRefresh,
+    swRegistered,
+    storageInfo,
+    refreshDiagnostics,
+    applyUpdate,
+  } = useOfflinePWA();
+
+  // Recover seamlessly from IndexedDB if localStorage was empty on boot
+  useEffect(() => {
+    let active = true;
+    const isInitialEmpty =
+      appState.attempts.length === 0 &&
+      Object.keys(appState.vault).length === 0 &&
+      appState.inProgress === null;
+
+    if (!isInitialEmpty || skipRecoveryRef.current) return;
+
+    void recoverAppStateFromIndexedDB().then((recovered) => {
+      if (!active || !recovered || skipRecoveryRef.current) return;
+      setAppState((prev) => {
+        if (prev.attempts.length > 0 || Object.keys(prev.vault).length > 0 || prev.inProgress) {
+          return prev;
+        }
+        return recovered;
+      });
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [appState.attempts.length, appState.inProgress, appState.vault]);
 
   useEffect(() => {
     saveAppState(appState);
@@ -240,17 +280,25 @@ export default function App() {
   if (screen.type === 'exam') {
     const questions = getQuestionsByIds(screen.exam.config.questionIds);
     return (
-      <ExamArena
-        exam={screen.exam}
-        questions={questions}
-        profile={appState.profile}
-        vault={appState.vault}
-        onChangeFontSize={handleChangeFontSize}
-        onToggleBookmark={handleToggleBookmark}
-        onSyncExamProgress={handleSyncExamProgress}
-        onPauseAndExit={handlePauseAndExit}
-        onSubmitExam={handleSubmitExam}
-      />
+      <>
+        <ExamArena
+          exam={screen.exam}
+          questions={questions}
+          profile={appState.profile}
+          vault={appState.vault}
+          onChangeFontSize={handleChangeFontSize}
+          onToggleBookmark={handleToggleBookmark}
+          onSyncExamProgress={handleSyncExamProgress}
+          onPauseAndExit={handlePauseAndExit}
+          onSubmitExam={handleSubmitExam}
+        />
+        <OfflineStatusBanner
+          offlineReady={offlineReady}
+          needRefresh={needRefresh}
+          onDismissOfflineReady={() => setOfflineReady(false)}
+          onApplyUpdate={() => void applyUpdate()}
+        />
+      </>
     );
   }
 
@@ -299,8 +347,10 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Single Primary Action */}
-          <div className="flex items-center shrink-0">
+          {/* Zone 3: Install PWA + Primary Action */}
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton />
+
             {appState.inProgress ? (
               <button
                 type="button"
@@ -395,7 +445,13 @@ export default function App() {
             state={appState}
             onViewAttempt={(attempt) => setScreen({ type: 'report', attempt })}
             onImportState={(imported) => setAppState(imported)}
-            onResetAll={() => setAppState(DEFAULT_STATE)}
+            onResetAll={() => {
+              skipRecoveryRef.current = true;
+              setAppState(DEFAULT_STATE);
+            }}
+            swRegistered={swRegistered}
+            storageInfo={storageInfo}
+            onRefreshDiagnostics={() => void refreshDiagnostics()}
           />
         )}
       </main>
@@ -403,9 +459,16 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white px-4 sm:px-8 py-5">
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <span>JKSSB Police Constable CBT Mock Portal · 3,750 Offline MCQs</span>
-          <span>+1.00 Correct · −0.25 Negative Marking · Local Browser Persistence</span>
+          <span>+1.00 Correct · −0.25 Negative Marking · Offline PWA &amp; Local Persistence</span>
         </div>
       </footer>
+
+      <OfflineStatusBanner
+        offlineReady={offlineReady}
+        needRefresh={needRefresh}
+        onDismissOfflineReady={() => setOfflineReady(false)}
+        onApplyUpdate={() => void applyUpdate()}
+      />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { StudyNotesMap, VoiceSettings } from '../types/voice';
+import { idbSet } from './offlinePersistence';
 
 const VOICE_SETTINGS_KEY = 'jkssb_constable_voice_settings_v1';
 const STUDY_NOTES_KEY = 'jkssb_constable_study_notes_v1';
@@ -56,6 +57,7 @@ export function saveVoiceSettings(settings: VoiceSettings): void {
   } catch {
     // Ignore storage quota errors safely
   }
+  void idbSet('voice_settings_v1', settings);
 }
 
 export function loadStudyNotes(): StudyNotesMap {
@@ -82,4 +84,5 @@ export function saveStudyNotes(notes: StudyNotesMap): void {
   } catch {
     // Ignore storage quota errors safely
   }
+  void idbSet('study_notes_v1', notes);
 }

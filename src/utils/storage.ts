@@ -4,8 +4,10 @@ import {
   PersistedAppState,
   VaultEntry,
 } from '../types/exam';
+import { idbGet, idbSet } from './offlinePersistence';
 
 const STORAGE_KEY = 'jkssb_constable_cbt_v1';
+const IDB_APP_STATE_KEY = 'app_state_v1';
 
 export const DEFAULT_STATE: PersistedAppState = {
   version: 1,
@@ -20,22 +22,26 @@ export const DEFAULT_STATE: PersistedAppState = {
   inProgress: null,
 };
 
+function sanitizeLoadedState(parsed: Partial<PersistedAppState> | null | undefined): PersistedAppState {
+  if (!parsed || parsed.version !== 1) return DEFAULT_STATE;
+  return {
+    version: 1,
+    profile: {
+      ...DEFAULT_STATE.profile,
+      ...(parsed.profile ?? {}),
+    },
+    attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
+    vault: parsed.vault && typeof parsed.vault === 'object' ? parsed.vault : {},
+    inProgress: parsed.inProgress ?? null,
+  };
+}
+
 export function loadAppState(): PersistedAppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<PersistedAppState>;
-    if (!parsed || parsed.version !== 1) return DEFAULT_STATE;
-    return {
-      version: 1,
-      profile: {
-        ...DEFAULT_STATE.profile,
-        ...(parsed.profile ?? {}),
-      },
-      attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
-      vault: parsed.vault && typeof parsed.vault === 'object' ? parsed.vault : {},
-      inProgress: parsed.inProgress ?? null,
-    };
+    return sanitizeLoadedState(parsed);
   } catch {
     return DEFAULT_STATE;
   }
@@ -47,6 +53,18 @@ export function saveAppState(state: PersistedAppState): void {
   } catch {
     // Ignore storage quota errors silently
   }
+  void idbSet(IDB_APP_STATE_KEY, state);
+}
+
+export async function recoverAppStateFromIndexedDB(): Promise<PersistedAppState | null> {
+  const stored = await idbGet<Partial<PersistedAppState>>(IDB_APP_STATE_KEY);
+  if (!stored || stored.version !== 1) return null;
+  const clean = sanitizeLoadedState(stored);
+  const hasData =
+    clean.attempts.length > 0 ||
+    Object.keys(clean.vault).length > 0 ||
+    clean.inProgress !== null;
+  return hasData ? clean : null;
 }
 
 export function recordAttemptIntoVault(

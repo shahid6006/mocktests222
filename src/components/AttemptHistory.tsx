@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
-import { Download, Eye, Trash2, Upload } from 'lucide-react';
+import { CheckCircle2, Download, Eye, HardDrive, RefreshCw, ShieldCheck, Trash2, Upload } from 'lucide-react';
 import { CompletedAttempt, PersistedAppState } from '../types/exam';
 import { formatDuration } from '../utils/analytics';
+import { OfflineStorageDiagnostics } from '../utils/offlinePersistence';
 import { exportStateAsJson, parseImportedBackup } from '../utils/storage';
 
 interface AttemptHistoryProps {
@@ -9,6 +10,9 @@ interface AttemptHistoryProps {
   onViewAttempt: (attempt: CompletedAttempt) => void;
   onImportState: (imported: PersistedAppState) => void;
   onResetAll: () => void;
+  swRegistered?: boolean;
+  storageInfo?: OfflineStorageDiagnostics;
+  onRefreshDiagnostics?: () => void;
 }
 
 export function AttemptHistory({
@@ -16,6 +20,9 @@ export function AttemptHistory({
   onViewAttempt,
   onImportState,
   onResetAll,
+  swRegistered,
+  storageInfo,
+  onRefreshDiagnostics,
 }: AttemptHistoryProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -109,6 +116,69 @@ export function AttemptHistory({
       {statusMsg && (
         <div className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-700">
           {statusMsg}
+        </div>
+      )}
+
+      {/* Offline Readiness & Local Device Storage Panel */}
+      {storageInfo && (
+        <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <HardDrive className="h-4 w-4 text-blue-700" />
+              <h2 className="font-display text-sm font-bold text-slate-900">
+                Offline App &amp; Local Storage Status
+              </h2>
+            </div>
+
+            {onRefreshDiagnostics && (
+              <button
+                type="button"
+                onClick={onRefreshDiagnostics}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                Verify Offline Cache
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1">
+              <p className="text-slate-500">App &amp; 30 Mock Tests Cache</p>
+              <p className="font-semibold text-slate-900 flex items-center gap-1.5">
+                <CheckCircle2
+                  className={`h-3.5 w-3.5 ${
+                    storageInfo.cacheReady || swRegistered ? 'text-emerald-700' : 'text-amber-600'
+                  }`}
+                />
+                {storageInfo.cacheReady
+                  ? `Cached (${storageInfo.cacheNames.length} store${storageInfo.cacheNames.length > 1 ? 's' : ''})`
+                  : swRegistered
+                    ? 'Service Worker Active'
+                    : 'Initializing Cache'}
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1">
+              <p className="text-slate-500">Device Storage Durability</p>
+              <p className="font-semibold text-slate-900 flex items-center gap-1.5">
+                <ShieldCheck
+                  className={`h-3.5 w-3.5 ${
+                    storageInfo.persisted ? 'text-emerald-700' : 'text-blue-700'
+                  }`}
+                />
+                {storageInfo.persisted ? 'Persistent Storage Granted' : 'LocalStorage + IndexedDB'}
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1">
+              <p className="text-slate-500">Saved Progress on Device</p>
+              <p className="font-mono-tabular font-semibold text-slate-900">
+                {state.attempts.length} Attempts · {Object.keys(state.vault).length} Vault
+                {storageInfo.usageMB !== null ? ` · ${storageInfo.usageMB} MB` : ''}
+              </p>
+            </div>
+          </div>
         </div>
       )}
 

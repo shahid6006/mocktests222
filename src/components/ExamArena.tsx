@@ -141,12 +141,24 @@ export function ExamArena({
     return () => window.clearInterval(timer);
   }, [exam, onSubmitExam, questions]);
 
-  // Persist progress periodically every 5 seconds
+  // Persist progress periodically every 5 seconds AND immediately when app is backgrounded/closed
   useEffect(() => {
-    const saver = window.setInterval(() => {
+    const flushNow = () => {
       onSyncExamProgress(buildSnapshot());
-    }, 5000);
-    return () => window.clearInterval(saver);
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        flushNow();
+      }
+    };
+    const saver = window.setInterval(flushNow, 5000);
+    window.addEventListener('pagehide', flushNow);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.clearInterval(saver);
+      window.removeEventListener('pagehide', flushNow);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
   }, [buildSnapshot, onSyncExamProgress]);
 
   const jumpToQuestion = useCallback(
